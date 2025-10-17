@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --background-start: rgba(154, 99, 190, 0.8);
+    --background-end: rgba(87, 39, 92, 0.8);
+    --container-bg: rgba(255, 255, 255, 0.75);
+    --primary-accent: #d9a7e0;
+    --primary-accent-hover: #c988d2;
+    --text-dark: #3d2c41;
+    --text-secondary: #5d5261;
+    --border-color: rgba(224, 200, 224, 0.5);
+    --shadow-color: rgba(200, 180, 200, 0.25);
+}
+
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--primary-accent) var(--background-start); }
+*::-webkit-scrollbar { width: 8px; }
+*::-webkit-scrollbar-track { background: var(--background-start); }
+*::-webkit-scrollbar-thumb { background-color: var(--primary-accent); border-radius: 4px; }
+
+body {
+    background: linear-gradient(135deg, var(--background-start), var(--background-end));
+    background-attachment: fixed;
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    padding: 20px; min-height: 100vh; margin: 0;
+}
+body.animated-bg {
+    background-image: linear-gradient(rgba(188, 149, 214, 0.562), rgba(138, 64, 146, 0.479)), url('/oasis-bg.gif'); /* Asegúrate de tener un gif llamado oasis-bg.gif en /public */
+    background-size: cover;
+    background-position: center;
+}
+
+#app-container { max-width: 1600px; margin: 0 auto; display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 20px; }
+#tasks-column { grid-area: tasks; }
+#main-column { grid-area: main; }
+#social-column { grid-area: social; }
+#app-container { grid-template-areas: "tasks main social"; }
+
+#tasks-column, #main-column, #social-column { display: flex; flex-direction: column; gap: 20px; }
+
+.container-box {
+    background-color: var(--container-bg); border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 var(--shadow-color); backdrop-filter: blur(8px);
+    border-radius: 16px; padding: 20px 25px; width: 100%;
+}
+
+#header-box { text-align: left; display: flex; justify-content: space-between; align-items: center; }
+h1 { color: var(--text-dark); margin: 0; font-size: 1.8em; }
+h3 { margin-top: 0; color: var(--text-dark); font-weight: 600; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
+p.subtitle { margin: 5px 0 0 0; color: var(--text-secondary); font-weight: 300; }
+
+#player-container { padding: 0; position: relative; aspect-ratio: 16 / 9; }
+#player { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 16px; }
+
+input { padding: 12px 15px; border-radius: 12px; border: 1px solid var(--border-color); background-color: #fdfaff; color: var(--text-dark); font-family: 'Poppins', sans-serif; transition: all 0.3s ease; width: 100%; }
+input:focus { outline: none; border-color: var(--primary-accent-hover); }
+button { padding: 12px 25px; border-radius: 12px; border: none; background-color: var(--primary-accent-hover); color: var(--text-dark); cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; transition: all 0.3s ease; }
+button:hover { background-color: var(--primary-accent); }
+
+#user-name-container { display: flex; gap: 10px; margin-bottom: 10px; }
+#search-container, #task-input-container, #direct-link-controls { display: flex; gap: 10px; align-items: center; }
+
+.result-item, .queue-item { background-color: #fdfaff; padding: 10px 15px; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--border-color); transition: all 0.2s ease; cursor: grab; }
+.result-item:active, .queue-item:active { cursor: grabbing; }
+.result-item:hover, .queue-item:hover { background-color: var(--primary-pink); border-color: var(--primary-accent-hover); }
+
+#chat-messages, #queue-list, #task-list { max-height: 200px; overflow-y: auto; }
+#chat-container, #queue-container, #tasks-container, #pomodoro-container { height: 100%; display: flex; flex-direction: column; }
+#chat-messages, #task-list { flex-grow: 1; }
+#chat-messages { background-color: #fdfaff; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+.message .sender { font-weight: 600; }
+#chat-input-container { display: flex; gap: 10px; align-items: center; }
+#chat-send-button { flex-shrink: 0; padding: 10px; width: 44px; height: 44px; line-height: 1; }
+
+.task-item { display: flex; align-items: center; background-color: var(--primary-pink); padding: 10px 15px; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--primary-pink-hover); cursor: pointer; }
+.task-item.completed { opacity: 0.6; }
+.task-item.completed span { text-decoration: line-through; }
+.task-item input[type="checkbox"] { margin-right: 15px; width: 18px; height: 18px; accent-color: var(--primary-accent-hover); }
+.task-item span { flex-grow: 1; }
+.delete-task-button { background: none; border: none; color: var(--text-secondary); cursor: pointer; font-size: 1.2em; padding: 0 5px; }
+.delete-task-button:hover { color: #c0392b; }
+.empty-state { color: var(--text-secondary); text-align: center; padding: 20px 0; }
+.queue-controls { text-align: right; margin-top: 10px; }
+#clear-queue-button { background: none; border: 1px solid var(--primary-accent-hover); color: var(--text-secondary); padding: 5px 15px; font-size: 0.8em; font-weight: 300; }
+#clear-queue-button:hover { background-color: var(--primary-accent-hover); color: white; }
+.sortable-ghost { opacity: 0.4; background: var(--primary-accent); }
+
+#pomodoro-timer { font-size: 3.5em; font-weight: 600; color: var(--text-dark); text-align: center; margin: 10px 0; }
+#pomodoro-controls { display: flex; justify-content: center; gap: 10px; }
+#pomodoro-controls button { padding: 8px 15px; font-size: 0.9em; }
+
+#user-counter, #clock, #bg-toggle-button { position: absolute; top: 20px; background-color: rgba(255, 255, 255, 0.6); color: var(--text-dark); padding: 8px 15px; border-radius: 15px; font-size: 0.9em; font-weight: 600; z-index: 30; backdrop-filter: blur(5px); border: 1px solid var(--border-color); }
+#user-counter { left: 20px; }
+#clock { right: 75px; } /* Lo movemos a la derecha, al lado del botón de animación */
+#bg-toggle-button { right: 20px; width: 44px; height: 44px; padding: 0; line-height: 1; font-size: 1.5em; }
+#bg-toggle-button.active { background-color: var(--primary-accent); }
